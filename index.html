@@ -3136,7 +3136,8 @@ window.SF_STORY = (function () {
       el.year.focus();
       return false;
     }
-    if (!inp.time) {
+    /* 조자시(index 0)는 값이 0이라 falsy — 비어 있는 것(null)과 구분한다 */
+    if (inp.time === null || inp.time === undefined) {
       showError("태어난 시간을 골라 주세요. 모르시면 ‘태어난 시간을 몰라요’를 고르시면 됩니다.");
       el.time.focus();
       return false;
