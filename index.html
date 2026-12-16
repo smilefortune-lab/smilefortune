@@ -4034,6 +4034,16 @@ window.SF_STORY = (function () {
     return out.length ? " · " + out.join(" · ") : "";
   }
 
+  /* 살성이 만든 신호는 그 살성 이름을 근거 줄에 남긴다.
+     제목·문장이 '불이 붙는 자리'처럼 장면으로 옮겨 적혀 있어도,
+     왜 이 카드가 나왔는지는 근거에서 바로 보여야 한다. */
+  function shaEvidence(code, palace) {
+    if (code !== "SHA_JI" && code !== "SHA_MAJOR") return "";
+    return (palace.sixSha || []).map(function (n) {
+      return n + (SHA_KO[n] ? "(" + SHA_KO[n] + ")" : "");
+    }).join("·");
+  }
+
   function firstSentence(text) {
     var m = String(text || "").match(/^[^.?!]*[.?!]?/);
     return (m ? m[0] : "").trim();
@@ -4126,7 +4136,7 @@ window.SF_STORY = (function () {
         kind: "signal", label: "올해 걸리는 지점",
         h: top.head || SIGNAL_HEAD[top.code] || "올해의 신호",
         b: top.text + (top.q ? " " + top.q : ""),
-        ev: evidence(p, y, layerText(p, y)),
+        ev: evidence(p, y, [layerText(p, y), shaEvidence(top.code, p)].filter(Boolean).join(" · ")),
         index: p.index, palace: p.name, natalName: p.natalName, branch: p.branch,
         stars: (p.majors || []).map(function (s) { return s.name; }),
         layers: layerList(p), signal: top.code
